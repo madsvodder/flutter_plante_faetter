@@ -3,6 +3,7 @@ import 'package:flutter_plante_faetter/main.dart';
 import 'package:flutter_plante_faetter/models/plant.dart';
 import 'package:flutter_plante_faetter/models/plant_reading.dart';
 import 'package:flutter_plante_faetter/services/backend_service.dart';
+import 'package:flutter_svg/svg.dart';
 
 class PlantOverview extends StatefulWidget {
   const PlantOverview({super.key, required this.plant});
@@ -29,47 +30,96 @@ class _PlantOverviewState extends State<PlantOverview> {
     });
   }
 
-  void refreshPlant() async {
-    latestReadings = await _backendService.fetchPlantReadings();
+  Future<void> refreshPlant() async {
     setState(() {
-      latestReading = latestReadings[0];
-      _isLoading = false;
+      _isLoading = true;
     });
+
+    try {
+      latestReadings = await _backendService.fetchPlantReadings();
+
+      setState(() {
+        latestReading = latestReadings[0];
+        _isLoading = false;
+      });
+    } catch (e) {
+      print(e);
+
+      setState(() {
+        _isLoading = false;
+      });
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text(widget.plant.plantName),
-      ),
+      appBar: AppBar(title: Text(widget.plant.plantName)),
 
-      body: _isLoading ? CircularProgressIndicator() : Column(
-        children: [
-          valueCard(text: 'UV: 000000', icon: Icons.sunny),
-          valueCard(text: 'Temperature: ${latestReading.temperature}', icon: Icons.thermostat_outlined),
-          valueCard(text: 'Moisture: ${latestReading.moisture}', icon: Icons.water_drop_outlined),
-        ],
-      ),
+      body: _isLoading
+          ? CircularProgressIndicator()
+          : RefreshIndicator(
+              onRefresh: () async {
+                await refreshPlant();
+              },
+
+              child: ListView(
+                children: [
+                  Column(
+                    children: [
+                      valueCard(
+                        text: 'Temperature',
+                        value: latestReading.temperature.toString(),
+                        icon: Icon(Icons.thermostat_outlined),
+                      ),
+                      valueCard(
+                        text: 'Moisture',
+                        value: latestReading.moisture.toString(),
+                        icon: Icon(Icons.water_drop_outlined),
+                      ),
+                      valueCard(
+                        text: 'PH',
+                        value: latestReading.ph.toString(),
+                        icon: SvgPicture.asset(
+                          'assets/water_ph.svg',
+                          width: 28,
+                          height: 28,
+                          colorFilter: const ColorFilter.mode(
+                            Colors.black,
+                            BlendMode.srcIn,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
     );
   }
 
-  SizedBox valueCard({required String text, required IconData icon}) {
+  SizedBox valueCard({
+    required String text,
+    required String value,
+    required Widget icon,
+  }) {
     return SizedBox(
-        width: 150,
-        height: 150,
-        child: Card(
-          color: Colors.blue,
-          child: Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: Column(
-              children: [
-                Icon(icon),
-                Text(text),
-              ],
-            ),
+      width: 150,
+      height: 150,
+      child: Card(
+        color: Colors.blue,
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Column(
+            mainAxisAlignment: .spaceEvenly,
+            children: [
+              icon,
+              Text(value, style: TextStyle(fontSize: 28)),
+              Text(text),
+            ],
           ),
         ),
-      );
+      ),
+    );
   }
 }
