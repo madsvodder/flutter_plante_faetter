@@ -22,10 +22,10 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Flutter Demo',
+      title: 'Flutter Plantefætter',
       theme: ThemeData(
         brightness: Brightness.light,
-        colorScheme: .fromSeed(seedColor: Colors.deepPurple,),
+        colorScheme: .fromSeed(seedColor: Colors.green,),
       ),
       home: HomeScreen(),
     );

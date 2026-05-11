@@ -39,6 +39,7 @@ dependencies:
   signals: ^6.3.0
   font_awesome_flutter: ^11.0.0
   flutter_svg: ^2.2.4
+  auto_size_text: ^3.0.0
 
 dev_dependencies:
   flutter_test:
