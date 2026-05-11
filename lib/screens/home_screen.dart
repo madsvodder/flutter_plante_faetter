@@ -72,12 +72,22 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                       ],
                     ),
-                    child: const Text(
-                      '👋 Hi! I\'m your plant doctor.\nAsk me anything!',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 13.5,
-                        height: 1.4,
+                    child: SizedBox(
+                      width: 240,
+                      child: Row(
+                        mainAxisAlignment: .end,
+                        crossAxisAlignment: .center,
+                        children: [
+                          Image.asset('assets/doktor.png', width: 40, height: 40,),
+                          const Text(
+                            '👋 Hi! I\'m your plant doctor.\nAsk me anything!',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 13.5,
+                              height: 1.4,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ),

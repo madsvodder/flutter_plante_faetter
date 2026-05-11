@@ -43,8 +43,6 @@ class _AllPlantsOverviewState extends State<AllPlantsOverview> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
     return Scaffold(
       backgroundColor: const Color(0xFFF4F9F1),
       body: _isLoading
